@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060d">
+  <title>For Fayepot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=45">
+</head>
+<body class="intro-active">
+  <canvas id="lily" aria-hidden="true"></canvas>
+  <canvas id="cursor-trail" aria-hidden="true"></canvas>
+  <div class="starwash" aria-hidden="true"></div>
+  <section id="intro-screen" class="intro-screen" aria-labelledby="intro-greeting">
+    <div class="intro-copy">
+      <h1 id="intro-greeting" aria-label="Hi Faye, I made something for you.">
+        <span id="intro-line-one" aria-hidden="true"></span><br>
+        <span id="intro-line-two" class="intro-second-line" aria-hidden="true"></span>
+      </h1>
+      <button id="begin-site" class="intro-continue" type="button" disabled hidden>Let it bloom <span aria-hidden="true">✦</span></button>
+      <p id="intro-status" class="intro-status" role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+  <div class="photo-orbit" role="group" aria-label="Our photos">
+    <button class="photo-slot photo-one" type="button" aria-label="Open our red-curtain portrait">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/1.png" alt="" width="1500" height="1000" loading="eager" fetchpriority="high" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>Dito talaga tayo nagsimula eh, after this day I just thought of everything you said and I was so in love with you. Kasi alam ko na from that day going forward you will be by my side, like legit na to!</span><span>Kinilig ka rin naman dito eh no?</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-two" type="button" aria-label="Open our photo booth collage">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/2.png" alt="" width="1184" height="1800" loading="eager" fetchpriority="high" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>May nararamdaman ka na pala dito tapos wala akong ka alam alam? lasmo</span><span>Dota o ikaw? syempre ikaw</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-three" type="button" aria-label="Open our selfie">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/3.png" alt="" width="1158" height="1544" loading="eager" fetchpriority="high" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>Eh sinipon bigla</span><span>Bakit ba sobrang cute mo parin kahit ganyan na lagay mo?</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-four" type="button" aria-label="Open anniversary photo 4">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/4.png" alt="" width="1225" height="920" loading="eager" fetchpriority="high" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>2023 WHERE YOU AT????</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-five" type="button" aria-label="Open anniversary photo 5">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/5.png" alt="" width="1500" height="1000" loading="eager" fetchpriority="high" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>Kunyari maangas pero sa totoo lang kinakabahan na ako kung pano magsasabi ng nararamdaman sa'yo, also I was genuinely worried na hindi kita mabibigyan ng flowers kasi hindi nasagot yung contact ko sa FUCKING DANGWA BRUH! Ayun I had to compromise, kaya nagpaalam ako na mag ccr ng 20 mins :D</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-six" type="button" aria-label="Open anniversary photo 6">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/6.png" alt="" width="874" height="778" loading="eager" fetchpriority="high" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>Wow first meet (2026), kahit ako nahihiya sa'yo dito eh</span><span>Sino bang hindi, I mean that puff-top is just so mmmmmmm on you...</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-seven" type="button" aria-label="Open anniversary photo 7">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/7.png" alt="" width="1080" height="1920" loading="eager" fetchpriority="high" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>LANKWAIIII!!!</span><span>Ngayon kaya tayo mag-inom?</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-eight" type="button" aria-label="Open anniversary photo 8">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/8.png" alt="" width="1200" height="1800" loading="eager" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>PHOTOBOOTH #2</span><span>May manlalamang pa ba sa araw na 'to? You don't know how happy I was nung araw na to — from seeing you hanggang sa pag-uwi ko, I dont think there was a moment that I didn't enjoy.</span></span></span></span></span>
+    </button>
+    <button class="photo-slot photo-nine" type="button" aria-label="Open anniversary photo 9">
+      <span class="photo-face"><span class="photo-card-inner"><span class="photo-front"><img src="images/9.png" alt="" width="600" height="1800" decoding="async" draggable="false"></span><span class="photo-back" aria-hidden="true"><span class="photo-note-copy"><span>PHOTOBOOTH #1</span><span>Wala eh sorry na nahihiya ako sa'yo neto, pero atleast hindi natapos yung araw na nagkakahiyaan parin tayo ;)</span></span></span></span></span>
+    </button>
+  </div>
+  <main id="stage">
+    <header class="topbar">
+      <div class="top-timer" role="timer" aria-label="Time since we started talking again">
+        <div class="timer-display"><span id="timer-days">0</span><span class="timer-day-label">days</span><span id="timer-clock" class="timer-clock">00:00:00</span></div>
+        <p class="timer-caption">since we started talking again · Dec 31, 2025</p>
+      </div>
+      <button id="sound" class="sound-button" type="button" hidden aria-label="Play music">
+        <span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">play music</span>
+      </button>
+    </header>
+
+    <section class="hero-copy" aria-labelledby="headline">
+      <h1 id="headline">To Faye<br><em>from Mico</em></h1>
+      <div id="hero-actions" class="hero-actions">
+        <button id="open-note" class="note-button" type="button">A little note <span aria-hidden="true">↗</span></button>
+        <button id="finished-reading" class="note-button" type="button" hidden>Finished reading? <span aria-hidden="true">✦</span></button>
+      </div>
+      <div id="court-prompt" class="court-prompt" role="status" aria-live="polite" hidden>
+        <div id="court-confirmation" class="court-confirmation" hidden>
+          <p>Have you finished reading all the photos?</p>
+          <p>Come back when you've read everything :))</p>
+          <div class="court-choice-actions">
+            <button id="court-yes" class="note-button" type="button">Yes</button>
+            <button id="court-no" class="note-button" type="button">No</button>
+          </div>
+        </div>
+        <div id="court-question" class="court-question" hidden>
+          <p id="court-greeting" class="court-greeting">Faye,</p>
+          <h2 id="court-question-text" aria-live="polite"></h2>
+          <p id="court-reply" class="court-reply" hidden>No pressure—just tell me when you’re ready.</p>
+          <button id="court-home" class="note-button court-home" type="button" hidden>Back home <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottomline">
+      <span class="hint"><b>↔</b> DRAG TO TURN</span>
+    </footer>
+  </main>
+
+  <dialog id="note-dialog" aria-labelledby="note-title">
+    <button id="close-note" class="close-button" type="button" aria-label="Close note">×</button>
+    <h2 id="note-title">I'm glad we found our way here.</h2>
+    <p>Hi Faye, I can't believe it's been a year na since the universe decided that our time together isn't over yet. Like a WHOLE YEAR just passed by like that, and yet I can't help but remember and cherish every moment we shared together. </p>
+    <p>More than anything, I'm grateful na nahanap natin ang isa't isa, no matter how impossible that might've been. Thank you for choosing to give this chapter a chance, I'm really looking forward to all the moments we'll create together in the years to come.</p>
+    <p>Here's to us navigating through the future together. Happy one year, Fayepot.</p>
+    <p class="note-signoff">— Mico <span>✳</span></p>
+  </dialog>
+
+  <dialog id="photo-dialog" aria-label="Expanded photo">
+    <button id="close-photo" class="close-button" type="button" aria-label="Close photo">×</button>
+    <button id="flip-photo" class="flip-button" type="button" aria-pressed="false">Flip photo <span aria-hidden="true">↻</span></button>
+  </dialog>
+
+  <script src="config.js?v=10"></script>
+  <script src="lily.js?v=20"></script>
+  <script src="audio.js?v=5"></script>
+  <script src="anniversary.js?v=33"></script>
+  <script src="cursor-trail.js?v=2"></script>
+</body>
+</html>
