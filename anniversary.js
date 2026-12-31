@@ -4,8 +4,6 @@
   var canvas = document.getElementById("lily");
   var photoOrbit = document.querySelector(".photo-orbit");
   var introScreen = document.getElementById("intro-screen");
-  var fullscreenPrompt = document.getElementById("fullscreen-prompt");
-  var introCopy = document.getElementById("intro-copy");
   var introLineOne = document.getElementById("intro-line-one");
   var introLineTwo = document.getElementById("intro-line-two");
   var beginSiteButton = document.getElementById("begin-site");
@@ -16,7 +14,6 @@
   var introPending = true;
   var introOpening = false;
   var introHasOpened = false;
-  var experienceStarted = false;
   var orbitCards = Array.prototype.map.call(document.querySelectorAll(".photo-slot"), function (element, index, cards) {
     return {
       element: element,
@@ -211,31 +208,6 @@
     });
   }
 
-  function startShowFromKey(event) {
-    if ((event.key !== "Enter" && event.key !== "F11") || event.repeat || experienceStarted) return;
-    if (event.key === "Enter") event.preventDefault();
-    experienceStarted = true;
-    document.removeEventListener("keydown", startShowFromKey, true);
-    document.body.classList.remove("awaiting-fullscreen");
-    fullscreenPrompt.hidden = true;
-    introCopy.hidden = false;
-    Lily.start();
-    prepareIntroPhotos();
-    startIntroTyping();
-    Sound.init({
-      availability: function (available) {
-        soundButton.hidden = !available;
-      },
-      state: updateSound
-    });
-    startSound();
-    updateTimerPlayback();
-    window.setTimeout(function () {
-      window.addEventListener("pointerdown", retryAudioAfterGesture, { once: true });
-      window.addEventListener("keydown", retryAudioAfterGesture, { once: true });
-    }, 0);
-  }
-
   function openExperience() {
     if (introOpening || introHasOpened || !introTypingDone || !introPhotosReady) return;
     introOpening = true;
@@ -360,7 +332,6 @@
   }
 
   function updateTimerPlayback() {
-    if (!experienceStarted) return;
     if (!pageHidden) {
       updateTimer();
       if (!timerInterval) timerInterval = window.setInterval(updateTimer, 1000);
@@ -735,8 +706,20 @@
   placeLily();
   Lily.setBloom(0);
   Lily.setConstellation(0);
+  Lily.start();
+  prepareIntroPhotos();
+  startIntroTyping();
   beginSiteButton.addEventListener("click", openExperience);
-  document.addEventListener("keydown", startShowFromKey, true);
+
+  Sound.init({
+    availability: function (available) {
+      soundButton.hidden = !available;
+    },
+    state: updateSound
+  });
+  startSound();
+  window.addEventListener("pointerdown", retryAudioAfterGesture, { once: true });
+  window.addEventListener("keydown", retryAudioAfterGesture, { once: true });
 
   soundButton.addEventListener("click", function () {
     if (!audioReady) {
@@ -877,7 +860,6 @@
   });
 
   window.addEventListener("pointerdown", function (event) {
-    if (!experienceStarted) return;
     if (event.button !== 0 || !Lily.isNear(event.clientX, event.clientY)) return;
     if (event.target.closest && event.target.closest("button, a, dialog")) return;
     dragging = true;
@@ -888,7 +870,6 @@
     if (event.target.setPointerCapture) event.target.setPointerCapture(event.pointerId);
   });
   window.addEventListener("pointermove", function (event) {
-    if (!experienceStarted) return;
     Lily.pointer(event.clientX, event.clientY);
     if (!dragging) {
       document.body.style.cursor = Lily.isNear(event.clientX, event.clientY) ? "grab" : "default";
@@ -920,4 +901,5 @@
     updateLilyPaused();
     updateTimerPlayback();
   });
+  updateTimerPlayback();
 }());

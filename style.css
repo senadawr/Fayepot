@@ -49,19 +49,6 @@ body.intro-active #stage,
 body.intro-active .photo-slot { visibility: hidden; }
 body.intro-active .photo-orbit::before,
 body.intro-active .photo-orbit::after { opacity: 0; }
-body.awaiting-fullscreen #lily,
-body.awaiting-fullscreen #cursor-trail,
-body.awaiting-fullscreen .starwash { visibility: hidden; }
-body.awaiting-fullscreen .intro-screen {
-  justify-content: center;
-  background: var(--bg);
-}
-body.awaiting-fullscreen *,
-body.awaiting-fullscreen *::before,
-body.awaiting-fullscreen *::after {
-  animation-play-state: paused !important;
-  transition: none !important;
-}
 .intro-screen {
   position: fixed;
   inset: 0;
@@ -80,21 +67,6 @@ body.awaiting-fullscreen *::after {
   width: min(35rem, 48vw);
   pointer-events: none;
 }
-.fullscreen-prompt { text-align: center; }
-.fullscreen-prompt h1 {
-  margin: 0;
-  color: #fff3f8;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  letter-spacing: -.055em;
-}
-.fullscreen-prompt p {
-  margin: .85rem 0 0;
-  color: var(--soft);
-  font: .72rem var(--mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.fullscreen-prompt[hidden] { display: none; }
 #intro-greeting {
   min-height: 2.2em;
   margin: 0;
