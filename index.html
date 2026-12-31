@@ -8,14 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Lora:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="style.css?v=46">
 </head>
-<body class="intro-active">
+<body class="awaiting-fullscreen intro-active">
   <canvas id="lily" aria-hidden="true"></canvas>
   <canvas id="cursor-trail" aria-hidden="true"></canvas>
   <div class="starwash" aria-hidden="true"></div>
   <section id="intro-screen" class="intro-screen" aria-labelledby="intro-greeting">
-    <div class="intro-copy">
+    <div id="fullscreen-prompt" class="fullscreen-prompt" role="status">
+      <h1>Press F11</h1>
+      <p>to enter fullscreen and begin</p>
+    </div>
+    <div id="intro-copy" class="intro-copy" hidden>
       <h1 id="intro-greeting" aria-label="Hi Faye, I made something for you.">
         <span id="intro-line-one" aria-hidden="true"></span><br>
         <span id="intro-line-two" class="intro-second-line" aria-hidden="true"></span>
@@ -110,7 +114,7 @@
   <script src="config.js?v=10"></script>
   <script src="lily.js?v=20"></script>
   <script src="audio.js?v=5"></script>
-  <script src="anniversary.js?v=33"></script>
-  <script src="cursor-trail.js?v=2"></script>
+  <script src="anniversary.js?v=34"></script>
+  <script src="cursor-trail.js?v=3"></script>
 </body>
 </html>

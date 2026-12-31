@@ -97,6 +97,7 @@
   }
 
   function move(event) {
+    if (document.body.classList.contains("awaiting-fullscreen")) return;
     var x = event.clientX;
     var y = event.clientY;
     if (lastPointer) {
