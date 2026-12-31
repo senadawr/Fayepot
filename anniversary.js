@@ -211,10 +211,11 @@
     });
   }
 
-  function startShowAfterFullscreen(event) {
-    if (event.key !== "F11" || event.repeat || experienceStarted) return;
+  function startShowFromKey(event) {
+    if ((event.key !== "Enter" && event.key !== "F11") || event.repeat || experienceStarted) return;
+    if (event.key === "Enter") event.preventDefault();
     experienceStarted = true;
-    document.removeEventListener("keydown", startShowAfterFullscreen, true);
+    document.removeEventListener("keydown", startShowFromKey, true);
     document.body.classList.remove("awaiting-fullscreen");
     fullscreenPrompt.hidden = true;
     introCopy.hidden = false;
@@ -735,7 +736,7 @@
   Lily.setBloom(0);
   Lily.setConstellation(0);
   beginSiteButton.addEventListener("click", openExperience);
-  document.addEventListener("keydown", startShowAfterFullscreen, true);
+  document.addEventListener("keydown", startShowFromKey, true);
 
   soundButton.addEventListener("click", function () {
     if (!audioReady) {
